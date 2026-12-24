@@ -1,0 +1,19 @@
+// Scans of church records from Matricula Online, and the persons and events in them.
+// To use it: Knowledge > Edit schema... > Import... For more detail see Gramps.schema.
+
+// What evidence is. Attributes marked ! are required.
+evidence type MatriculaOnline { Text! url }
+
+// What evidence states.
+type Location { Text name }
+type Event { Date timestamp, Location location }
+type Person {
+    Text forename,
+    Text middlename,
+    Text surname,
+    Event birth,
+    Event death,
+    Person father,
+    Person mother
+}
+type Marriage { Event event, Person groom, Person bride }

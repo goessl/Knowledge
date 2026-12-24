@@ -1,0 +1,251 @@
+<html>
+<body style="margin: 10px">
+
+<a name="contents"></a>
+<h2>Knowledge</h2>
+<p>Knowledge collects <b>evidence</b>, e.g. scans of church records, and what
+each one states: its <b>objects</b>, like persons and events. Objects of
+different evidence that agree are merged automatically into the <b>graph</b>
+of what is known.</p>
+<p>Evidence and objects have a <b>type</b>, e.g. MatriculaOnline or Person,
+and <b>attributes</b>, e.g. the address of a Matricula Online page or the
+forename of a person. The <b>schema</b> defines the types and their
+attributes.</p>
+<p>Everything is stored in one database. At startup Knowledge asks which one:
+<b>Open existing</b> opens a file or connects to a HSQLDB server, <b>Create
+new</b> creates a file, or a database in memory to try things out, which is
+lost on closing. The OK of a dialog stores what was entered in it, there is no
+separate saving. To work on another database, start Knowledge again.</p>
+<p>To start: import the types of a <a href="#schema">schema</a>,
+<a href="#evidence">add evidence</a>, <a href="#describing">describe</a> what
+it states, and look at the <a href="#graph">graph</a>. F1 or the button ? opens
+this help at the topic of the window.</p>
+<ul>
+  <li><a href="#evidence">The evidence list</a></li>
+  <li><a href="#search">Searching</a></li>
+  <li><a href="#adding">Adding evidence: name and type</a></li>
+  <li><a href="#describing">Describing evidence: objects</a></li>
+  <li><a href="#ink">Marking the ink of a value</a></li>
+  <li><a href="#graph">The graph</a></li>
+  <li><a href="#decisions">Merging, separating and manual decisions</a></li>
+  <li><a href="#schema">The schema: object types and evidence types</a></li>
+  <li><a href="#keys">Keys</a></li>
+</ul>
+
+<a name="evidence"></a>
+<h3>The evidence list</h3>
+<p>The list on the left shows the evidence with its type and objects.
+＋ adds images as evidence, ✎ edits the selected evidence (also double click
+or Enter), 👁 only shows it, － removes it with everything deduced from it
+(also Delete), after asking; that can't be undone. ˄ and ˅ change the order;
+they work while all evidence is shown, without search.</p>
+<p>The box above the list chooses which evidence to show: all, of a type,
+without type, or with required attributes missing.</p>
+<p>Evidence of the entities selected in the graph is highlighted in the list,
+and the selected evidence is highlighted in the graph.</p>
+<p><b>File › Add from Matricula Online…</b> downloads the scan shown on a
+Matricula Online page as new evidence of the type MatriculaOnline, with the
+page's address.</p>
+
+<a name="search"></a>
+<h3>Searching</h3>
+<p>The search field at the right of the menu (Ctrl+F) finds evidence and
+entities with all the words entered, anywhere, ignoring case and accents:
+<i>huber</i> also finds Hüber. Types count as words, so <i>Person Huber</i>
+finds persons named Huber, and dates are searched as shown: <i>1850</i> finds
+every date of 1850.</p>
+<p>The evidence list then shows only the evidence found, also in its name,
+type and values; the graph fades the entities not found. Beside the field it
+says how many were found. Enter selects the next entity found and moves it
+into view, Shift+Enter the previous one; Esc clears the search.</p>
+
+<a name="adding"></a>
+<h3>Adding evidence: name and type</h3>
+<p>Each new image opens in the evidence dialog, and name and type are entered
+first, over its objects so the image stays visible: what the evidence is, e.g.
+a church record with parish and page. Attributes marked * are required.
+Below the line are attributes only this evidence has, e.g. a note: add them
+with ＋ Attribute… (text or a date), remove them with －; the schema stays as
+it is. 📂 beside the name loads another image. Cancelling this dialog stops
+adding; ✎ opens it again until the evidence is stored with OK. The objects can
+be described right away or later.</p>
+<p>Everything deduced from the evidence relies on name and type, so once
+stored they are corrected only on purpose: ✎ beside the name in the evidence
+dialog, then confirming what changed. When only viewing, 👁 shows them.</p>
+
+<a name="describing"></a>
+<h3>Describing evidence: objects</h3>
+<p>The objects list states what the evidence shows. ＋ adds an object of a
+type chosen from the menu, ✎ beside its title changes the type with the same
+menu. Objects are numbered #1, #2, … in list order: adding, moving and
+removing one numbers them anew, references follow.</p>
+<p>A new object starts with the attributes of its type. Below the line are
+attributes the type hasn't got: add them with ＋ Attribute…, remove them with
+－. An attribute holds text, a date (dd.MM.yyyy) or a reference to another
+object of this evidence, of a type: ＋ beside a reference creates a new object
+for it, → goes to the referenced one.</p>
+<p><i>&lt;null&gt;</i> in a field means that the value is <b>unknown</b>: the
+evidence doesn't state it. A text field emptied by hand is something else, an
+<b>empty text</b>: the evidence states that there is none, which contradicts
+evidence stating one. Backspace or Delete once more in the empty field makes
+it unknown again. An empty date is always unknown.</p>
+<p>The graph below shows what the evidence states on its own; clicking a
+box selects its object. F11 maximises the dialog.</p>
+<p>Viewing (👁) shows a summary: only what the evidence states, nothing to
+edit.</p>
+<p>The image: the mouse wheel zooms, dragging moves it (with the middle
+button too). Ctrl+Plus and Ctrl+Minus zoom as well, Ctrl+0 fits it, Ctrl+1
+shows it at actual size. 💾 saves it as a file.</p>
+
+<a name="ink"></a>
+<h3>Marking the ink of a value</h3>
+<p>The ink stating a value can be marked on the image, e.g. the handwritten
+forename: it shows where the value comes from, pixel by pixel.</p>
+<ol>
+  <li>✒ beside a text or date opens the ink editor, showing the image where
+  it is shown beside the value. The value's ink is red, that of the other
+  values blue.</li>
+  <li><b>Rectangle</b> (R): drag a rectangle around the word, or <b>Lasso</b>
+  (L): draw around it by hand, e.g. where words of other lines reach into it.
+  A window shows that region, the ink found in red: choose a cutoff in the
+  histogram until it covers the ink but not the paper, then OK. The region's
+  ink replaces what was marked in it; what the lasso leaves out is cut away
+  and stays as it was.</li>
+  <li>If the value is written in several places, e.g. a date whose year is in
+  the page's header, select each of them.</li>
+  <li>Correct the ink with the tools below, then OK. Cancel discards it.</li>
+</ol>
+<p>The tools of the ink editor; one is in use at any time:</p>
+<ul>
+  <li><b>Hand</b> (H) moves the image. With any other tool hold Space and drag,
+  or drag with the middle button; the wheel zooms.</li>
+  <li><b>Pen</b> (P) draws ink, <b>Eraser</b> (E) erases it; the right button
+  does the opposite. Shift+click draws a straight line from where the last
+  stroke ended, e.g. to repair a broken stroke. [ and ] change their
+  <b>Size</b>.</li>
+  <li><b>Fill</b> (F): click paper enclosed by ink to fill it, e.g. a gap in a
+  thick stroke; click ink to erase the whole connected piece, e.g. a speck or
+  a neighbouring letter.</li>
+  <li><b>Wand</b> (W) adds a faint stroke the detection missed: press on it,
+  drag to the right for more, release. With the right button it erases ink of
+  that shade. It only grows within the part shown, so zoom in first.</li>
+  <li><b>Erase area</b> (X): draw around ink to erase it, e.g. a word of the
+  next line; with the right button everything outside is erased.</li>
+  <li><b>Verify</b> counts the ink's pieces by size, e.g. to find and remove
+  specks of a few pixels, or its holes, to fill small gaps. Mark up to a size
+  in the histogram, then go through the marked ones, Enter keeps and Delete
+  removes one, or remove all at once.</li>
+  <li>Undo (Ctrl+Z) takes back any change, Redo (Ctrl+Y) makes it again. Esc
+  goes back to the hand, and from the hand it cancels the editor.</li>
+</ul>
+<p>All marked ink of the evidence is shown in blue, the ink of the field with
+the focus in red; clicking ink on the image goes to its value. The button Ink
+above the image hides it. Ink shows where a value comes from, so a value whose
+ink is marked can't become unknown: erase its ink too.</p>
+<p>Detecting ink: the histogram shows how many pixels of the region have
+each value, from dark (left) to bright (right); Log scale makes the small ink
+peak visible beside the paper. Values below the cutoff are ink, or those from
+it up if <b>Ink is brighter</b> than its ground; Auto (Otsu) finds a good
+cutoff. <b>Two cutoffs</b> adds fainter ink only where it touches
+certain ink, keeping hairlines and dropping specks. <b>Adaptive</b> gives
+every pixel its own cutoff from the paper around it, for uneven paper.
+<b>Values</b> chooses what is compared: brightness, a color channel (Red hides
+red ruling), or <b>Ink colors</b> picked from the image, e.g. brown ink on a
+blue printed form. The choices are kept for the next region; the wand uses
+them too.</p>
+
+<a name="graph"></a>
+<h3>The graph</h3>
+<p>Each box is an <b>entity</b>: objects of all evidence merged because they
+agree. Selecting one shows below the graph what is known of it and which
+evidence states it, the links go there; Ctrl+click selects several. Double
+click opens its evidence; if several evidence state it, choose one.</p>
+<p>Objects are merged automatically if they have the same type, agree on at
+least one text or date, and nothing contradicts, neither in them nor in what
+they refer to. If two persons are the same, their births are too, and so on.
+Case and additional spaces don't matter. Objects of the same evidence are never
+merged, and what would fit to two entities contradicting each other stays on
+its own: decide it yourself.</p>
+<p>Drag boxes to arrange them, they stay pinned until Re-layout.
+Drag the background to pan, use the mouse wheel to zoom, Fit shows
+everything.</p>
+<p><b>Review › Conflicts</b> lists the entities whose evidence disagrees,
+e.g. two birth dates, beside the graph; above the graph it says how many there
+are. Select one to see which evidence states what; correct the evidence, or
+separate what isn't the same.</p>
+
+<a name="decisions"></a>
+<h3>Merging, separating and manual decisions</h3>
+<p><b>Merge selected</b> declares the selected entities of one type the same,
+even if their evidence conflicts. <b>Separate…</b> picks the objects of an entity that
+are something else: tick those that are not the same as the others. Things
+that are the same pull their parts along: keeping two births apart also keeps
+their persons apart.</p>
+<p><b>Knowledge › Manual decisions…</b> lists these decisions, a line
+for each pair of objects, ≡ same or ≠ distinct: － takes them back.</p>
+
+<a name="schema"></a>
+<h3>The schema: object types and evidence types</h3>
+<p><b>Object types</b> are what evidence states, e.g. persons and events: a
+new object of a type starts with its attributes. Objects may have other types
+and attributes too. An attribute's value is text, a date or a reference to an
+object of a type.</p>
+<p><b>Evidence types</b> are what evidence is, e.g. a Matricula Online scan
+with its page's address, or a church record with parish and page. Each
+evidence has one or none; a required attribute must be entered when evidence
+of the type is added. Evidence may have other attributes too. Their values are
+text or dates.</p>
+<p>Renaming a type or an attribute renames it in what has it: in the objects
+of all evidence, or in the evidence of the type. The list shows how many have
+a type, "Used by" how many have an attribute, and "was …" the name before. A
+rename that would give an object an attribute twice is refused.</p>
+<p><b>Add what objects use</b> adds the types objects have that the schema
+hasn't got, and the attributes objects have to their types, after showing
+what it adds.</p>
+<p>Changing the schema deletes no values of evidence: those of a removed
+attribute stay as the evidence's own. Evidence whose type is removed loses its
+type, after asking, but keeps its values.</p>
+<p>A new database has no types: add your own, or import them. <b>Import…</b>
+replaces the types in the editor by those of a schema file; they are stored
+with OK. Two such files come with Knowledge, beside the program:
+<i>Genealogy.schema</i>, the few types most evidence needs, and
+<i>Gramps.schema</i>, the same in more detail after the data model of the
+genealogy program Gramps: places within places, baptism and burial, godparents
+and witnesses, residences and occupations, more kinds of evidence.
+<b>Export…</b> saves the types to such a file, to use them in another
+database. It's plain text, one type after the other:</p>
+<pre>
+// comment
+evidence type MatriculaOnline { Text! url }
+type Event { Date timestamp, Location location }
+type Location { Text name }
+</pre>
+<p>Each attribute is its value (Text, Date or an object type) and its name; !
+marks required ones, which only evidence types have.</p>
+<p>Avoid attributes of objects with only few possible values, e.g. a gender:
+objects agreeing on a text or date are merged unless something contradicts, so
+Paul and Moser, both male, would be one person. Better say it by what refers
+to them, e.g. as father or bride, or make it an object of its own, like the
+trades, causes of death and kinds of places in <i>Gramps.schema</i>.</p>
+
+<a name="keys"></a>
+<h3>Keys</h3>
+<table>
+  <tr><td>F1</td><td>Help, at the topic of the window</td></tr>
+  <tr><td>Ctrl+F</td><td>Search; then Enter / Shift+Enter: next / previous entity found, Esc: clear</td></tr>
+  <tr><td>Enter, double click</td><td>Edit the selected evidence</td></tr>
+  <tr><td>Delete</td><td>Remove the selected evidence or object</td></tr>
+  <tr><td>Backspace, Delete</td><td>In an empty text field: make the value unknown</td></tr>
+  <tr><td>F11</td><td>Maximise the evidence dialog</td></tr>
+  <tr><td>Ctrl+Plus, Ctrl+Minus</td><td>Zoom the image</td></tr>
+  <tr><td>Ctrl+0, Ctrl+1</td><td>Fit the image, show it at actual size</td></tr>
+  <tr><td>H, R, L, P, E, F, W, X</td><td>Tools of the ink editor</td></tr>
+  <tr><td>Space + drag</td><td>Move the image in the ink editor, whatever the tool</td></tr>
+  <tr><td>[ and ]</td><td>Size of pen and eraser</td></tr>
+  <tr><td>Ctrl+Z, Ctrl+Y</td><td>Undo, redo in the ink editor</td></tr>
+  <tr><td>Esc</td><td>Back to the hand in the ink editor; else cancel the dialog</td></tr>
+  <tr><td>Ctrl+click</td><td>Select several entities in the graph</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+.claude/
+
+# Of HSQLDB only the jar for Java 8 is used
+lib/HSQLDB_2.7.4/*
+!lib/HSQLDB_2.7.4/hsqldb-jdk8.jar

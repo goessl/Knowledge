@@ -1,0 +1,117 @@
+// Genealogy in detail, after the data model of Gramps (gramps-project.org).
+// Has all of Genealogy.schema, so a database using that one can change to this one.
+// To use it: Knowledge > Edit schema... > Import...
+//
+// What Gramps calls             is here
+//   Source, Citation, Repository  the evidence and its type
+//   Family                        Marriage, and father and mother of a Person
+//   Place, "enclosed by"          Location, partOf
+//   Event types and roles         attributes: birth, baptism, godfather, ...
+//   Gender                        not needed: father or mother, groom or bride
+//
+// Objects agreeing on a text or date are taken for the same unless something
+// contradicts. So there is no gender, religion or type of event: people having
+// nothing else in common would be mixed up. What many share is an object of its
+// own instead: a Trade, a Cause of death, a Kind of place, a Period like
+// "about 1850".
+
+
+// ---- What evidence is. Attributes marked ! are required. ----
+
+evidence type MatriculaOnline { Text! url }
+evidence type ChurchRecord {
+    Text! parish,
+    Text book,
+    Text page,
+    Text entry,
+    Text repository,
+    Text callNumber
+}
+evidence type CivilRecord {
+    Text! office,
+    Text register,
+    Text number,
+    Date issued,
+    Text repository,
+    Text callNumber
+}
+evidence type Census {
+    Text! place,
+    Date taken,
+    Text page,
+    Text household,
+    Text repository,
+    Text callNumber
+}
+evidence type Gravestone { Text! cemetery, Text plot, Date seen }
+evidence type Letter { Text sender, Text recipient, Date written }
+evidence type Photograph { Text shows, Text photographer, Date taken }
+evidence type Newspaper { Text! title, Date published, Text page }
+evidence type Book {
+    Text! title,
+    Text author,
+    Text publisher,
+    Text year,
+    Text page
+}
+evidence type Website { Text! url, Text title, Date visited }
+evidence type Interview { Text! informant, Text interviewer, Date held }
+
+
+// ---- What evidence states. ----
+
+// Any place, from a country to a house: each is part of the next larger one,
+// e.g. house 12, part of the village St. Andrae, part of the district Leibnitz.
+type Location {
+    Text name,
+    Text otherName,         // in another language or time, e.g. Marburg for Maribor
+    Kind kind,              // tells places of one name apart
+    Location partOf,
+    Text postalCode,
+    Text latitude,
+    Text longitude
+}
+type Kind { Text name }     // e.g. house, village, district
+
+type Event {
+    Date timestamp,
+    Period period,          // if the day isn't known
+    Location location,
+    Cause cause             // of a death
+}
+type Period { Text name }   // e.g. about 1820, before 1850
+type Cause { Text name }    // e.g. typhus
+
+type Person {
+    Text forename,
+    Text middlename,
+    Text surname,           // by birth
+    Text marriedName,
+    Text nickname,
+    Text houseName,         // of the farm or house, "vulgo"
+    Event birth,
+    Event baptism,
+    Event death,
+    Event burial,
+    Person father,
+    Person mother,
+    Person godfather,
+    Person godmother
+}
+
+type Marriage {
+    Event event,
+    Person groom,
+    Person bride,
+    Person firstWitness,
+    Person secondWitness,
+    Event banns,
+    Event divorce
+}
+
+// Where somebody lived; the event says when, e.g. the day of a census.
+type Residence { Person person, Location location, Event event }
+
+// What somebody worked as; the event says when and where.
+type Occupation { Person person, Trade trade, Event event }
+type Trade { Text name }
